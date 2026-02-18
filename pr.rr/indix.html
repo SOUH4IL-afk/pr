@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Cosmétique | Site Officiel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mauve-bg: #e2d5f3;
+            --dark-violet: #3b1c63;
+            --btn-brown: #d9b6a9;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1f0 100%); 
+            color: #333; 
+        }
+
+        /* Navigation */
+        header { 
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 20px 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        nav ul { display: flex; justify-content: center; list-style: none; gap: 30px; }
+        nav a { text-decoration: none; color: #555; font-weight: 500; font-size: 13px; letter-spacing: 1px; }
+        nav a.active { color: var(--dark-violet); border-bottom: 2px solid var(--dark-violet); }
+
+        /* Hero Section */
+        .hero { 
+            display: flex; 
+            align-items: center; 
+            padding: 60px 10%; 
+            min-height: 80vh; 
+            gap: 40px;
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 4.5rem; 
+            line-height: 1; 
+            color: var(--dark-violet); 
+            margin-bottom: 20px;
+        }
+        .hero-text p { font-size: 1.1rem; color: #666; margin-bottom: 30px; max-width: 450px; }
+        
+        .btn-group { display: flex; gap: 15px; }
+        .btn { 
+            padding: 15px 25px; 
+            border-radius: 50px; 
+            border: none; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+        .btn-mini { background: var(--btn-brown); color: white; }
+        .btn-box { background: var(--dark-violet); color: white; }
+        .btn:hover { transform: scale(1.05); opacity: 0.9; }
+
+        .hero-img { flex: 1; text-align: right; }
+        .hero-img img { width: 100%; max-width: 500px; border-radius: 20px; }
+
+        /* Products Grid */
+        .container { padding: 60px 10%; }
+        .section-title { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.5rem; 
+            margin: 40px 0 20px; 
+            color: var(--dark-violet); 
+        }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 25px; 
+        }
+
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            text-align: center; 
+            transition: 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        
+        /* بلاصة التصويرة */
+        .card .img-placeholder {
+            width: 150px;
+            height: 180px;
+            margin: 0 auto 20px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+        .card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .card h3 { font-size: 1rem; margin-bottom: 10px; min-height: 40px; }
+        .card p { font-size: 0.8rem; color: #888; margin-bottom: 15px; }
+        .card .price { font-weight: 700; color: var(--dark-violet); display: block; margin-bottom: 15px; }
+        
+        .add-btn { 
+            background: var(--dark-violet); 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 8px; 
+            width: 100%; 
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Panier counter */
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cart-icon">🛒 Panier: <span id="count">0</span></div>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">ACCUEIL</a></li>
+                <li><a href="#produits">PRODUITS</a></li>
+                <li><a href="#">BOX</a></li>
+                <li><a href="#">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>EVERY GIRL<br>DESERVES TO SHINE</h1>
+            <p>Explorez une nouvelle approche de la cosmétique, conçue pour l'efficience et le respect de votre peau. Avec des formats personalistes pour une routine simplifiee.</p>
+            <div class="btn-group">
+                <button class="btn btn-mini">DÉCOUVRIR LES MINI-DOSES</button>
+                <button class="btn btn-box">DÉCOUVRIR LES BOX</button>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAMCAggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoICAgICgkKCAgLDQoIDQgICQgBAwQEBgUGCgYGCAoICgoICAgICgoICAgICAgICAgICAgICAgICAgICAgICAgIDggICAgICAgICAgICAgICAgICP/AABEIAN8A3wMBIgACEQEDEQH/xAAdAAEAAgIDAQEAAAAAAAAAAAAABQYEBwEICQMC/8QAVRAAAQMCAwUCCAYKDgsBAAAAAQACAwQRBRIhBhMxQVEHYQgUIjJxgZGhCSNCUrHBFTNicnOyw9Hw8SQ0NkRTVGV1gpKj0tThFxgmQ1Vjg5Oks+MW/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAECAwQFBv/EACsRAQEAAgECBgAEBwAAAAAAAAABAhEDBBIFEyExQVEUYZHBIiNCUnHR4f/aAAwDAQACEQMRAD8A9U0REBERAREQEREBERARFwUHxqasNGvqHVRz8aPT36rBxyss435aKAfi+qC9UGItkGnEcQeIWWqPh1eWva6+lxm9B4hXcFByiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIC4XKIKrtRT2dfqLqpuaLq/bSU92X6fWqFURG6DKgdcLYOGz5mNd1aPatfUellcNmakZS3obj0O19yCbREQEREBERAREQEREBERAREQEREBERAREQEREBEXBKDExVl2H9OaqtRQj3qzYhUi1rqJmmA5j6UEW2kWdTTmMh3LgR1BX4kqxwt7+HsWPv+4ewfXdBc/GG2vcWX7uqY9519CttFLmY09QD7kH3REQEREBERAREQEREBERAREQEREBERAREQF85m3BHcvouCgrdSy4UY9nNS9W2xIHU/nWD4uSeHVBgtav0vu6m7wPT9QFyfYvzUBsYzPuAS1t8py5nuDWi/HynEC5AGvFB+1P7PzfF2PyTb1cl8IsIJ4gD3rNo8NyEnMTflYAXQZyIiAiIgIiICIiAiIgIiICIiAiIgIiIC/L32BJ4AX9i/S+VUwFrgRcFpBHG4I1HsQV9+2sd3ga5fNAOr+paLatHUX4jRfeLaluUEi1+Wt/eAqjTUjC57mBma9w3OS9rSSALaOHkkNNr63F73UrDizB8pwI0IbDUPN/SOBQZVXtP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" alt="Model">
+        </div>
+    </section>
+
+    <div class="container" id="produits">
+        
+        <h2 class="section-title">Sérums</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/736x/b8/e8/05/b8e805e4be6e7799a3b64c04e6339f34.jpg" alt="Sérum"></div>
+                <h3>Sérum Hydratant Intense</h3>
+                <p>Peaux Sèches</p>
+                <span class="price">12,90 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+            <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/59/8e/e2/598ee2ddf5617980736a99261405446c.jpg" alt="Sérum"></div>
+                <h3>Sérum Éclat Vitamine C</h3>
+                <p>Tous types de peau</p>
+                <span class="price">14,90 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+            <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/3b/c1/b4/3bc1b4aea9e9bc35e430360c86ebd447.jpg" alt="Sérum"></div>
+                <h3>Sérum Anti-Âge Q10</h3>
+                <p>Peaux matures</p>
+                <span class="price">18,50 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Crèmes</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/24/4e/88/244e88553e342223b94b131551f8c276.jpg" alt="Crème"></div>
+                <h3>Crème de Jour Nourissante</h3>
+                <p>Protection & Douceur</p>
+                <span class="price">4,90 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+            <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/1f/e5/09/1fe5091444734b9f04146d9baec0f4d8.jpg" alt="Crème"></div>
+                <h3>Crème de Nuit Réparatrice</h3>
+                <p>Réparation Intense</p>
+                <span class="price">4,90 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Masques</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/736x/9a/15/27/9a1527a72f0f0b6ce5a8533f88b9a0e6.jpg" alt="Masque"></div>
+                <h3>Masque Détox Argile Rose</h3>
+                <p>Purification Intense</p>
+                <span class="price">5,90 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+                 <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/05/68/ae/0568ae7b9ed3b1c7adf53b6d6f15f0d2.jpg" alt="Masque"></div>
+                <h3>Masque caudalie vinergetic c+</h3>
+                <p>masque instant detox</p>
+                <span class="price">24 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+        </div>
+         <h2 class="section-title">Make-up</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/2f/74/01/2f74019e405ed7da68b661743b9a40ec.jpg" alt="Masque"></div>
+                <h3>Huda Beauty</h3>
+                <p>Easy Blur Primer 
+</p>
+                <span class="price">3o €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+                 <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/82/1b/47/821b473d4f7f5fca1282b8604351560d.jpg" alt="Masque"></div>
+                <h3>Huda Beauty</h3>
+                <p>Easy Blur Foundation</p>
+                <span class="price">35 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+             <div class="card">
+                <div class="img-placeholder"><img src="https://i.pinimg.com/1200x/1a/ce/82/1ace821222cfedcbba460f8c881a2a19.jpg" alt="Masque"></div>
+                <h3>Too Faced Concealer</h3>
+                <p>Born This Way Super Coverage Multi-Use Concealer with Hyaluronic Acid</p>
+                <span class="price">36 €</span>
+                <button class="add-btn" onclick="add()">Ajouter au Panier</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let total = 0;
+        function add() {
+            total++;
+            document.getElementById('count').innerText = total;
+        }
+    </script>
+</body>
+</html>
